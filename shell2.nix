@@ -1,4 +1,4 @@
-with import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/master.zip") {};
+with import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/haskell-updates.zip") {};
 runCommand "openfaas-examples" {
     buildInputs = [
         cabal-install
@@ -8,24 +8,24 @@ runCommand "openfaas-examples" {
         doctl
     ] ++ (if builtins.currentSystem == "aarch64-linux" then [
         # This is somehow wrong as it gives a `ghc` and not a cross platform ghc compiler.
-        #(pkgsCross.gnu64.pkgsBuildHost.haskell.packages.ghc914.ghcWithPackages (ghc: with ghc; [
+        #(pkgsCross.gnu64.pkgsBuildHost.haskell.packages.ghc9142.ghcWithPackages (ghc: with ghc; [
         #    aeson
         #]))
         # So is this, so it's probably a bug.
-        #(pkgsCross.gnu64.pkgsBuildTarget.haskell.packages.ghc914.ghcWithPackages (ghc: with ghc; [
+        #(pkgsCross.gnu64.pkgsBuildTarget.haskell.packages.ghc9142.ghcWithPackages (ghc: with ghc; [
         #    aeson
         #]))
         # We're stuck with this which is somehow okay but doesn't touch the packages above
         # 9.6 dies at building p11kit because it's trying to run a test when it shouldn't be
-        pkgsCross.gnu64.pkgsBuildHost.haskell.compiler.ghc914
+        pkgsCross.gnu64.pkgsBuildHost.haskell.compiler.ghc9142
         # Probably because this is what we actually want to be able to look at... but it's not cached right now so I can't work on it.
-        pkgsCross.gnu64.pkgsHostHost.haskell.packages.ghc914.aeson
+        pkgsCross.gnu64.pkgsHostHost.haskell.packages.ghc9142.aeson
         pkgsCross.gnu64.pkgsBuildHost.gcc
         # pkgsCross.gnu64.pkgsHostHost.glibc
         pkgsCross.gnu64.pkgsHostHost.gmp
         pkgsCross.gnu64.pkgsHostHost.libffi
     ] else [
-        (haskell.packages.ghc914.ghcWithPackages (ghc: with ghc; [
+        (haskell.packages.ghc9142.ghcWithPackages (ghc: with ghc; [
             aeson
             cabal-install
         ]))

@@ -28,7 +28,7 @@ library
     , aeson       ^>=2.3
     , base        ^>=4.22
     -- , bytestring  ^>=0.12.2
-    -- , containers  ^>=0.8
+    -- , containers  ^>=0.8.1
     , openfaas    ^>=0.2
     -- , text        ^>=2.1.2
 
